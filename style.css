@@ -1,0 +1,187 @@
+:root {
+    --primary: #2c3e50;
+    --secondary: #818cf8;
+    --accent: #e74c3c;
+    --bg-color: #0f172a;
+    --white: #ffffff;
+    --black: #1e293b;
+    --card-bg: #161b22;
+    --text-color: #c9d1d9;
+    --accent-color: #58a6ff;
+    --border-color: #30363d;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+header {
+    padding: 2rem;
+    text-align: center;
+}
+
+h1 {
+    color: var(--white);
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 10px;
+}
+/* Contenedor Wrapper para layout horizontal */
+.container-wrapper {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    width: 100%;
+    max-width: 1200px;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* Contenedor Principal Ajustable */
+.main-container {
+    position: relative;
+    width: 600px;
+    height: 80vh;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    flex-shrink: 0;
+}
+
+/* Sistema de Capas para las Imágenes */
+.anatomy-layer {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 95%;
+    height: 95%;
+    object-fit: contain;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+    /* Permite que las capas no interfieran entre sí */
+}
+
+/* La base (Contorno blanco) siempre visible */
+.base-layer {
+    z-index: 1;
+    opacity: 1;
+}
+
+/* Los sistemas (Ajustar opacidad con JS o clases) */
+.system-layer {
+    z-index: 2;
+    opacity: 0.8;
+    /* Puedes cambiar esto a 0 y activarlo con botones */
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 200px;
+    height: 80vh;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+    overflow-y: auto;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    position: fixed;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    flex-shrink: 0;   
+}
+
+button {
+    background-color: var(--primary);
+    color: white;
+    border: 1px solid var(--accent-color);
+    padding: 12px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 14px;
+    width: 100%;
+    text-align: center;
+}
+
+button:hover {
+    background-color: var(--accent-color);
+    color: var(--black);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(88, 166, 255, 0.3);
+}
+
+/* Agregar esta regla al final del CSS */
+button.active {
+    background-color: var(--accent-color);
+    color: var(--black);
+    box-shadow: 0 5px 15px rgba(88, 166, 255, 0.5);
+    border-color: var(--accent-color);
+}
+
+/* Info de zoom */
+.zoom-info {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    font-size: 12px;
+    text-align: center;
+}
+
+.zoom-info p {
+    margin: 8px 0;
+    color: var(--accent-color);
+}
+
+/* Responsive para pantallas pequeñas */
+@media (max-width: 1200px) {
+    .controls {
+        position: relative;
+        width: 180px;
+        height: auto;
+        max-height: 80vh;
+        transform: none;
+        right: auto;
+        top: auto;
+    }
+
+    .container-wrapper {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-container {
+        width: 90vw;
+        max-width: 500px;
+    }
+
+    .controls {
+        width: 90vw;
+        max-width: 500px;
+        height: auto;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .zoom-info {
+        width: 100%;
+        border-top: 1px solid var(--border-color);
+        margin: 10px 0 0 0;
+        padding: 10px 0 0 0;
+    }
+}

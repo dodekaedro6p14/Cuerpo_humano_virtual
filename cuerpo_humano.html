@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualizador Anatómico Virtual - Proyecto Dora</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Constructor Anatómico Virtual</h1>
+        <p style="color:#a6ff4d";>ZOOM = Q - E; MOVE = W(up) - S(down) - A(left) - D(right) </p>
+    </header>
+
+    <div class="container-wrapper">
+        <div class="main-container">
+            <img src="./ima/contorno_cuerpo_capa.png" alt="Contorno humano" class="anatomy-layer base-layer">
+
+            <img src="./ima/esqueleto_capa.png" alt="Sistema Óseo" class="anatomy-layer system-layer" id="oseo">
+            <img src="./ima/moscular_capa.png" alt="Sistema Moscular" class="anatomy-layer system-layer" id="moscular">
+            <img src="./ima/piel_F.png" alt="Sistema Piel" class="anatomy-layer system-layer" id="piel">
+            <img src="./ima/urinario_capa.png" alt="Sistema Urinario" class="anatomy-layer system-layer" id="urinario">
+            <img src="./ima/nervioso_capa_1.png" alt="Sistema Nervioso" class="anatomy-layer system-layer"
+                id="nervioso">
+            <img src="./ima/digestivo_capa.png" alt="Sistema Digestivo" class="anatomy-layer system-layer"
+                id="digestivo">
+            <img src="./ima/respiratorio_capa.png" alt="Sistema Respiratorio" class="anatomy-layer system-layer"
+                id="respiratorio">
+            <img src="./ima/circulatorio_capa.png" alt="Sistema Circulatorio" class="anatomy-layer system-layer"
+                id="circulatorio">
+        </div>
+
+        <div class="controls">
+            <button onclick="toggleSystem('oseo')">Esquelético</button>
+            <button onclick="toggleSystem('moscular')">Moscular</button>
+            <button onclick="toggleSystem('piel')">Piel</button>
+            <button onclick="toggleSystem('urinario')">Urinario</button>
+            <button onclick="toggleSystem('nervioso')">Nervioso</button>
+            <button onclick="toggleSystem('digestivo')">Digestivo</button>
+            <button onclick="toggleSystem('respiratorio')">Respiratorio</button>
+            <button onclick="toggleSystem('circulatorio')">Circulatorio</button>
+           <!--  <div class="zoom-info">
+                <p><strong>Zoom</strong></p>
+                <p>Q: Acercar</p>
+                <p>E: Alejar</p>
+                <p><strong>Movimiento</strong></p>
+                <p>W: Arriba</p>
+                <p>S: Abajo</p>
+                <p>A: Izquierda</p>
+                <p>D: Derecha</p>
+            </div> -->
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
